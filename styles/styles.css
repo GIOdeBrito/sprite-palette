@@ -3,7 +3,7 @@ body
 	margin: 0;
 	padding: 40px 20px;
 	font-family: sans-serif;
-	color: #111;
+	color: #16283f;
 	background-color: #fff;
 }
 
@@ -25,11 +25,11 @@ input[type="file"]
 	width: 100%;
 	padding: 10px;
 	font-size: 14px;
-	color: #4a3823;
-	border: 1px solid #8a7a5c;
+	color: #1d3a5f;
+	border: 1px solid #6f8fb3;
 	border-radius: 6px;
-	background-image: linear-gradient(180deg, #f4efe2 0%, #ddd2b8 100%);
-	box-shadow: inset 0 2px 5px rgba(74, 52, 24, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.8);
+	background-image: linear-gradient(180deg, #eaf2fb 0%, #c9ddef 100%);
+	box-shadow: inset 0 2px 5px rgba(30, 64, 110, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.8);
 	cursor: pointer;
 }
 
@@ -39,29 +39,29 @@ input[type="file"]::file-selector-button
 	padding: 9px 16px;
 	font-size: 14px;
 	font-weight: 700;
-	color: #fff8e6;
+	color: #fff;
 	text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.45);
-	border: 1px solid #6e4f1d;
+	border: 1px solid #1e4d7a;
 	border-radius: 6px;
-	background-image: linear-gradient(180deg, #e8bc62 0%, #c9962e 48%, #9a6f1e 52%, #b9832a 100%);
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(0, 0, 0, 0.3), 0 3px 6px rgba(0, 0, 0, 0.35);
+	background-image: linear-gradient(180deg, #6fa8dc 0%, #3f83c4 48%, #2b65a3 52%, #3573b5 100%);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(0, 0, 0, 0.3), 0 3px 6px rgba(30, 64, 110, 0.35);
 	cursor: pointer;
 }
 
 input[type="file"]::file-selector-button:hover
 {
-	background-image: linear-gradient(180deg, #f2c96e 0%, #d9a737 48%, #a97a24 52%, #c48e30 100%);
+	background-image: linear-gradient(180deg, #84b5e3 0%, #4f90cb 48%, #3573b5 52%, #407fc0 100%);
 }
 
 input[type="file"]::file-selector-button:active
 {
-	background-image: linear-gradient(180deg, #bd8a2c 0%, #a67a26 100%);
-	box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+	background-image: linear-gradient(180deg, #2b65a3 0%, #24598f 100%);
+	box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(30, 64, 110, 0.3);
 }
 
 input[type="file"]:focus-visible
 {
-	outline: 3px solid #7a5318;
+	outline: 3px solid #2b65a3;
 	outline-offset: 2px;
 }
 
@@ -69,7 +69,7 @@ img
 {
 	max-width: 100%;
 	margin: 20px auto 0;
-	border: 6px solid #fdfaf0;
-	outline: 1px solid #b8ab8d;
-	box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+	border: 6px solid #f2f7fd;
+	outline: 1px solid #8fb0d1;
+	box-shadow: 0 8px 18px rgba(30, 64, 110, 0.25);
 }
