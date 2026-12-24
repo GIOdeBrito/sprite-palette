@@ -3,8 +3,14 @@ const picturePreview = document.getElementById('picture-preview');
 const paletteCubes = document.getElementById('palette-cubes');
 const paletteHex = document.getElementById('palette-hex');
 const previewArea = document.getElementById('preview-area');
+const colorPicker = document.getElementById('color-picker');
+const editCanvas = document.createElement('canvas');
+const editContext = editCanvas.getContext('2d', { willReadFrequently: true });
 
 let currentPreviewUrl = null;
+let paletteQuantized = false;
+let replacementTarget = null;
+let colorEditSource = null;
 let zoomLevel = 1;
 let moveX = 0;
 let moveY = 0;
@@ -13,6 +19,44 @@ function applyImageTransform()
 {
 	picturePreview.style.transform = 'translate(' + moveX + 'px, ' + moveY + 'px) scale(' + zoomLevel + ')';
 }
+
+function applySelectedColor()
+{
+	if(!replacementTarget || !colorEditSource)
+	{
+		return;
+	}
+
+	const selectedRed = parseInt(colorPicker.value.slice(1, 3), 16);
+	const selectedGreen = parseInt(colorPicker.value.slice(3, 5), 16);
+	const selectedBlue = parseInt(colorPicker.value.slice(5, 7), 16);
+	const imageData = new ImageData(new Uint8ClampedArray(colorEditSource.data), colorEditSource.width, colorEditSource.height);
+	const pixels = imageData.data;
+
+	for(let index = 0; index < pixels.length; index += 4)
+	{
+		if(pixels[index + 3] < 128)
+		{
+			continue;
+		}
+
+		// Quantized palettes match by bucket; exact palettes match the precise color.
+		const matches = paletteQuantized ? (pixels[index] >> 4) === (replacementTarget.red >> 4) && (pixels[index + 1] >> 4) === (replacementTarget.green >> 4) && (pixels[index + 2] >> 4) === (replacementTarget.blue >> 4) : pixels[index] === replacementTarget.red && pixels[index + 1] === replacementTarget.green && pixels[index + 2] === replacementTarget.blue;
+
+		if(matches)
+		{
+			pixels[index] = selectedRed;
+			pixels[index + 1] = selectedGreen;
+			pixels[index + 2] = selectedBlue;
+		}
+	}
+
+	editContext.putImageData(imageData, 0, 0);
+	picturePreview.src = editCanvas.toDataURL('image/png');
+}
+
+colorPicker.addEventListener('input', applySelectedColor);
+colorPicker.addEventListener('change', applySelectedColor);
 
 pictureUpload.addEventListener('change', () =>
 {
@@ -96,6 +140,10 @@ picturePreview.addEventListener('load', () =>
 		return;
 	}
 
+	editCanvas.width = picturePreview.naturalWidth;
+	editCanvas.height = picturePreview.naturalHeight;
+	editContext.drawImage(picturePreview, 0, 0);
+
 	// Sample at most 128 px on the longest side; small sprites stay at native size.
 	const sampleScale = Math.min(1, 128 / Math.max(picturePreview.naturalWidth, picturePreview.naturalHeight));
 	const sampleCanvas = document.createElement('canvas');
@@ -134,7 +182,9 @@ picturePreview.addEventListener('load', () =>
 	let palette = Array.from(exactColors.values());
 
 	// Merge near identical colors when exact sampling finds too many.
-	if(exactColors.size > 256)
+	paletteQuantized = exactColors.size > 256;
+
+	if(paletteQuantized)
 	{
 		const buckets = new Map();
 
@@ -234,6 +284,13 @@ picturePreview.addEventListener('load', () =>
 		cube.addEventListener('mouseleave', () =>
 		{
 			paletteHex.textContent = '';
+		});
+		cube.addEventListener('click', () =>
+		{
+			replacementTarget = { red: color.red, green: color.green, blue: color.blue };
+			colorEditSource = editContext.getImageData(0, 0, editCanvas.width, editCanvas.height);
+			colorPicker.value = hex;
+			colorPicker.click();
 		});
 
 		paletteCubes.appendChild(cube);
