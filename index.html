@@ -7,17 +7,10 @@
 	<link rel="stylesheet" href="styles/styles.css">
 </head>
 <body>
-	<main class="upload-panel">
+	<main>
 		<h1>Upload a Picture</h1>
-		<p>Select a picture from your device.</p>
-		<label for="picture-upload">Picture</label>
-		<input id="picture-upload" name="picture-upload" type="file" accept="image/*">
-		<section id="preview-section" class="preview-section" hidden>
-			<figure class="photo-frame">
-				<img id="picture-preview" alt="Uploaded picture preview">
-				<figcaption id="picture-file-name"></figcaption>
-			</figure>
-		</section>
+		<input id="picture-upload" type="file" accept="image/*" aria-label="Upload a picture">
+		<img id="picture-preview" alt="Uploaded picture preview" hidden>
 	</main>
 	<script src="src/main.js"></script>
 </body>

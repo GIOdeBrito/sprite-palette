@@ -1,7 +1,5 @@
 const pictureUpload = document.getElementById('picture-upload');
-const previewSection = document.getElementById('preview-section');
 const picturePreview = document.getElementById('picture-preview');
-const pictureFileName = document.getElementById('picture-file-name');
 
 let currentPreviewUrl = null;
 
@@ -22,6 +20,5 @@ pictureUpload.addEventListener('change', () =>
 
 	currentPreviewUrl = URL.createObjectURL(file);
 	picturePreview.src = currentPreviewUrl;
-	pictureFileName.textContent = file.name;
-	previewSection.hidden = false;
+	picturePreview.hidden = false;
 });
