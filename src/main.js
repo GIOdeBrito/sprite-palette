@@ -171,6 +171,43 @@ picturePreview.addEventListener('load', () =>
 		});
 	}
 
+	// Put neutrals first, then hue families, with shades ordered darkest to lightest inside each family.
+	for(const color of palette)
+	{
+		const maxChannel = Math.max(color.red, color.green, color.blue);
+		const minChannel = Math.min(color.red, color.green, color.blue);
+		const chroma = maxChannel - minChannel;
+		let hue = 0;
+
+		if(chroma)
+		{
+			if(maxChannel === color.red)
+			{
+				hue = 60 * (((color.green - color.blue) / chroma) % 6);
+			}
+			else if(maxChannel === color.green)
+			{
+				hue = 60 * ((color.blue - color.red) / chroma + 2);
+			}
+			else
+			{
+				hue = 60 * ((color.red - color.green) / chroma + 4);
+			}
+		}
+
+		if(hue < 0)
+		{
+			hue += 360;
+		}
+
+		color.lightness = (maxChannel + minChannel) / 510;
+		color.saturation = chroma ? chroma / (255 - Math.abs(maxChannel + minChannel - 255)) : 0;
+		color.colorGroup = chroma <= 10 ? -1 : Math.floor(((hue + 22.5) % 360) / 45);
+		color.sortHue = color.colorGroup === 0 && hue > 180 ? hue - 360 : hue;
+	}
+
+	palette.sort((first, second) => first.colorGroup - second.colorGroup || first.lightness - second.lightness || first.sortHue - second.sortHue || second.saturation - first.saturation);
+
 	// Shrink the cubes as the palette grows so every extracted color stays visible.
 	const cubeSize = palette.length <= 16 ? 32 : palette.length <= 64 ? 24 : palette.length <= 256 ? 16 : palette.length <= 1024 ? 10 : 5;
 

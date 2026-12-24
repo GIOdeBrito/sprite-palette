@@ -17,7 +17,7 @@
 - Settled direction: white page background, minimal visible text, blue skeuomorphic styling confined to the file input, its button, and the preview frame.
 - Keep the skeuomorphic cues on the controls: gradient, bevel highlights, drop shadow, pressed active state, and visible focus outline.
 - Sprites must render pixel perfect: keep `image-rendering: pixelated` and the fixed preview width in `styles/styles.css`.
-- Layout is controls on the left, preview centered, palette cubes on the right. Cube size shrinks as palette count grows; preserve that adaptive sizing in `src/main.js`.
+- Layout is controls on the left, preview centered, palette cubes on the right. Cube size shrinks as palette count grows; preserve that adaptive sizing in `src/main.js`. Palette order is neutrals first, then hue families, darkest to lightest within each family.
 - The preview supports move and zoom through dragging and wheel. The view transform uses translate and scale and resets whenever a new image is selected.
 
 ## Style
