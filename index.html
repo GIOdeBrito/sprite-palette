@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Upload a Picture</title>
+	<link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+	<main class="upload-panel">
+		<h1>Upload a Picture</h1>
+		<p>Select a picture from your device.</p>
+		<label for="picture-upload">Picture</label>
+		<input id="picture-upload" name="picture-upload" type="file" accept="image/*">
+		<section id="preview-section" class="preview-section" hidden>
+			<figure class="photo-frame">
+				<img id="picture-preview" alt="Uploaded picture preview">
+				<figcaption id="picture-file-name"></figcaption>
+			</figure>
+		</section>
+	</main>
+	<script src="src/main.js"></script>
+</body>
+</html>
