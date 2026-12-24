@@ -1,8 +1,17 @@
 const pictureUpload = document.getElementById('picture-upload');
 const picturePreview = document.getElementById('picture-preview');
 const paletteCubes = document.getElementById('palette-cubes');
+const previewArea = document.getElementById('preview-area');
 
 let currentPreviewUrl = null;
+let zoomLevel = 1;
+let moveX = 0;
+let moveY = 0;
+
+function applyImageTransform()
+{
+	picturePreview.style.transform = 'translate(' + moveX + 'px, ' + moveY + 'px) scale(' + zoomLevel + ')';
+}
 
 pictureUpload.addEventListener('change', () =>
 {
@@ -22,8 +31,61 @@ pictureUpload.addEventListener('change', () =>
 	currentPreviewUrl = URL.createObjectURL(file);
 	picturePreview.src = currentPreviewUrl;
 	picturePreview.hidden = false;
+	zoomLevel = 1;
+	moveX = 0;
+	moveY = 0;
+	applyImageTransform();
 	paletteCubes.replaceChildren();
 });
+
+let isDragging = false;
+let dragOffsetX = 0;
+let dragOffsetY = 0;
+
+picturePreview.addEventListener('pointerdown', event =>
+{
+	event.preventDefault();
+	isDragging = true;
+	dragOffsetX = event.clientX - moveX;
+	dragOffsetY = event.clientY - moveY;
+	picturePreview.style.cursor = 'grabbing';
+});
+
+window.addEventListener('pointermove', event =>
+{
+	if(!isDragging)
+	{
+		return;
+	}
+
+	moveX = event.clientX - dragOffsetX;
+	moveY = event.clientY - dragOffsetY;
+	applyImageTransform();
+});
+
+window.addEventListener('pointerup', () =>
+{
+	isDragging = false;
+	picturePreview.style.cursor = '';
+});
+
+window.addEventListener('pointercancel', () =>
+{
+	isDragging = false;
+	picturePreview.style.cursor = '';
+});
+
+previewArea.addEventListener('wheel', event =>
+{
+	if(picturePreview.hidden || !event.deltaY)
+	{
+		return;
+	}
+
+	event.preventDefault();
+	zoomLevel = Math.min(8, Math.max(0.25, zoomLevel * (event.deltaY < 0 ? 1.1 : 1 / 1.1)));
+	applyImageTransform();
+}, { passive: false });
 
 picturePreview.addEventListener('load', () =>
 {

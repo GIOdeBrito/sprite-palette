@@ -8,7 +8,7 @@
 
 ## Wiring
 
-- Keep the element IDs in sync across `index.html` and `src/main.js`: `picture-upload`, `picture-preview`, and `palette-cubes`.
+- Keep the element IDs in sync across `index.html` and `src/main.js`: `picture-upload`, `picture-preview`, `palette-cubes`, and `preview-area`.
 - `src/main.js` shows the selected file through an object URL and revokes the previous URL on replacement. Preserve both behaviors.
 - The preview image starts with the `hidden` attribute. Never give it an author `display` value such as `block`, since that overrides `hidden` and exposes an empty broken frame.
 
@@ -18,6 +18,7 @@
 - Keep the skeuomorphic cues on the controls: gradient, bevel highlights, drop shadow, pressed active state, and visible focus outline.
 - Sprites must render pixel perfect: keep `image-rendering: pixelated` and the fixed preview width in `styles/styles.css`.
 - Layout is controls on the left, preview centered, palette cubes on the right. Cube size shrinks as palette count grows; preserve that adaptive sizing in `src/main.js`.
+- The preview supports move and zoom through dragging and wheel. The view transform uses translate and scale and resets whenever a new image is selected.
 
 ## Style
 
