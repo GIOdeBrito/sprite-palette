@@ -46,6 +46,16 @@ body
 	top: 0;
 }
 
+.palette-hex
+{
+	min-height: 20px;
+	margin-bottom: 8px;
+	font-family: "Courier New", monospace;
+	font-size: 14px;
+	font-weight: 700;
+	color: #1d3a5f;
+}
+
 .palette-cubes
 {
 	display: flex;

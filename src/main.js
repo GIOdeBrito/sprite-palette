@@ -1,6 +1,7 @@
 const pictureUpload = document.getElementById('picture-upload');
 const picturePreview = document.getElementById('picture-preview');
 const paletteCubes = document.getElementById('palette-cubes');
+const paletteHex = document.getElementById('palette-hex');
 const previewArea = document.getElementById('preview-area');
 
 let currentPreviewUrl = null;
@@ -36,6 +37,7 @@ pictureUpload.addEventListener('change', () =>
 	moveY = 0;
 	applyImageTransform();
 	paletteCubes.replaceChildren();
+	paletteHex.textContent = '';
 });
 
 let isDragging = false;
@@ -212,6 +214,7 @@ picturePreview.addEventListener('load', () =>
 	const cubeSize = palette.length <= 16 ? 32 : palette.length <= 64 ? 24 : palette.length <= 256 ? 16 : palette.length <= 1024 ? 10 : 5;
 
 	paletteCubes.replaceChildren();
+	paletteHex.textContent = '';
 
 	for(const color of palette)
 	{
@@ -224,6 +227,14 @@ picturePreview.addEventListener('load', () =>
 		cube.style.backgroundColor = 'rgb(' + color.red + ', ' + color.green + ', ' + color.blue + ')';
 		cube.dataset.color = hex;
 		cube.title = hex;
+		cube.addEventListener('mouseenter', () =>
+		{
+			paletteHex.textContent = hex;
+		});
+		cube.addEventListener('mouseleave', () =>
+		{
+			paletteHex.textContent = '';
+		});
 
 		paletteCubes.appendChild(cube);
 	}
