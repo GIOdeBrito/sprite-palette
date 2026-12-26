@@ -1,4 +1,4 @@
-export function createViewState()
+function createViewState()
 {
 	return {
 		zoomLevel: 1,
@@ -7,12 +7,12 @@ export function createViewState()
 	};
 }
 
-export function applyImageTransform(picturePreview, view)
+function applyImageTransform(picturePreview, view)
 {
 	picturePreview.style.transform = 'translate(' + view.moveX + 'px, ' + view.moveY + 'px) scale(' + view.zoomLevel + ')';
 }
 
-export function attachViewControls(picturePreview, previewArea, view)
+function attachViewControls(picturePreview, previewArea, view)
 {
 	let isDragging = false;
 	let dragOffsetX = 0;
@@ -63,3 +63,5 @@ export function attachViewControls(picturePreview, previewArea, view)
 		applyImageTransform(picturePreview, view);
 	}, { passive: false });
 }
+
+export { createViewState, applyImageTransform, attachViewControls };

@@ -1,4 +1,4 @@
-export function extractPalette(pixels)
+function extractPalette(pixels)
 {
 	const exactColors = new Map();
 
@@ -108,3 +108,5 @@ export function extractPalette(pixels)
 
 	return { colors: palette, quantized: quantized };
 }
+
+export { extractPalette };

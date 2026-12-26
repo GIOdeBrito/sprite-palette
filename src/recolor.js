@@ -1,4 +1,4 @@
-export function recolorPixels(sourceImageData, targetColor, replacementHex, quantized)
+function recolorPixels(sourceImageData, targetColor, replacementHex, quantized)
 {
 	const selectedRed = parseInt(replacementHex.slice(1, 3), 16);
 	const selectedGreen = parseInt(replacementHex.slice(3, 5), 16);
@@ -26,3 +26,5 @@ export function recolorPixels(sourceImageData, targetColor, replacementHex, quan
 
 	return imageData;
 }
+
+export { recolorPixels };

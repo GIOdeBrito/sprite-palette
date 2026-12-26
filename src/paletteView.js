@@ -1,4 +1,4 @@
-export function renderPalette(colors, paletteCubes, paletteHex, onColorSelected)
+function renderPalette(colors, paletteCubes, paletteHex, onColorSelected)
 {
 	// Shrink the cubes as the palette grows so every extracted color stays visible.
 	const cubeSize = colors.length <= 16 ? 32 : colors.length <= 64 ? 24 : colors.length <= 256 ? 16 : colors.length <= 1024 ? 10 : 5;
@@ -33,3 +33,5 @@ export function renderPalette(colors, paletteCubes, paletteHex, onColorSelected)
 		paletteCubes.appendChild(cube);
 	}
 }
+
+export { renderPalette };
