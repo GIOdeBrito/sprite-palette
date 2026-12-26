@@ -1,0 +1,7 @@
+services:
+    webpack-debug:
+        build: ./webpack
+        command: npm run debug
+        volumes:
+          - ./src:/app/sourcejs
+          - ./dist/:/app/dist
